@@ -1,0 +1,13 @@
+class Solution:
+    def rob(self, nums: List[int]) -> int:
+        cache = [0] * len(nums)
+
+        def dfs(i):
+            if i >= len(nums):
+                return 0
+            if cache[i] != 0:
+                return cache[i]
+            cache[i] = nums[i] + max(dfs(i + 2), dfs(i + 3))
+            return cache[i]
+        
+        return max(dfs(0), dfs(1))
